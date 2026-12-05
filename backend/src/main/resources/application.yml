@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: devtrack-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/devtrack}
+    username: ${DB_USERNAME:devtrack}
+    password: ${DB_PASSWORD:devtrack}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # o schema é controlado exclusivamente pelo Flyway
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  jwt:
+    # Chave Base64 (>= 32 bytes). Sobrescreva em produção com a variável JWT_SECRET.
+    secret: ${JWT_SECRET:ZGV2dHJhY2stZGV2ZWxvcG1lbnQtc2VjcmV0LWtleS1jaGFuZ2UtbWUtaW4tcHJvZHVjdGlvbg==}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+  demo-data:
+    enabled: ${DEMO_DATA_ENABLED:false}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
