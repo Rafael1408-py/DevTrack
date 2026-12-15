@@ -6,7 +6,6 @@ Sistema full stack de gerenciamento de projetos e tarefas para desenvolvedores. 
 
 ## Screenshots
 
-> Adicione as imagens em `docs/screenshots/` (veja o README da pasta). Os links abaixo já apontam para os nomes esperados.
 
 | Login | Dashboard |
 | --- | --- |
@@ -14,7 +13,7 @@ Sistema full stack de gerenciamento de projetos e tarefas para desenvolvedores. 
 
 | Projetos | Detalhe do projeto |
 | --- | --- |
-| ![Projetos](docs/screenshots/projects.png) | ![Detalhe do projeto](docs/screenshots/project-detail.png) |
+| ![Projetos](docs/screenshots/projects.png) |
 
 | Tarefas com filtros | Swagger |
 | --- | --- |
